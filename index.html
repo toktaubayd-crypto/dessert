@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Десертное меню</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>🍰 Десертное меню</h1>
+      <p class="subtitle">Составляйте десерты из продуктов, которые у вас есть <span id="current-month"></span></p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="menu">Мои продукты и десерты</button>
+      <button class="tab-btn" data-tab="recipes">Рецепты по продуктам</button>
+      <button class="tab-btn" data-tab="calendar">Календарь</button>
+    </nav>
+
+    <section id="tab-menu" class="tab-panel">
+      <div class="layout">
+        <!-- Products panel -->
+        <aside class="panel products-panel">
+          <h2>Продукты</h2>
+          <form id="product-form" class="product-form" autocomplete="off">
+            <input type="text" id="product-name" placeholder="Название продукта" required>
+            <input type="number" id="product-calories" placeholder="Ккал / 100 г" min="0" step="1" required>
+            <button type="submit" class="btn btn-primary">+ Добавить продукт</button>
+          </form>
+          <p id="product-form-error" class="form-error hidden"></p>
+          <ul id="product-list" class="product-list"></ul>
+          <p id="products-empty" class="empty-hint">Пока нет ни одного продукта. Добавьте первый выше.</p>
+        </aside>
+
+        <!-- Desserts panel -->
+        <main class="panel desserts-panel">
+          <div class="desserts-header">
+            <h2>Мои десерты</h2>
+            <button id="open-dessert-form" class="btn btn-primary">+ Добавить десерт</button>
+          </div>
+          <p id="desserts-empty" class="empty-hint">Пока нет ни одного десерта.</p>
+          <div id="dessert-grid" class="dessert-grid"></div>
+        </main>
+      </div>
+    </section>
+
+    <section id="tab-recipes" class="tab-panel hidden">
+      <div class="panel">
+        <h2>Рецепты, которые можно приготовить из ваших продуктов</h2>
+        <p id="recipes-empty" class="empty-hint">Добавьте продукты на вкладке «Мои продукты и десерты», и здесь появятся подходящие рецепты.</p>
+        <div id="recipe-grid" class="dessert-grid"></div>
+      </div>
+    </section>
+
+    <section id="tab-calendar" class="tab-panel hidden">
+      <div class="panel">
+        <div class="calendar-header">
+          <button id="cal-prev" class="btn-icon" aria-label="Предыдущий месяц">←</button>
+          <h2 id="calendar-title">Август 2026</h2>
+          <button id="cal-next" class="btn-icon" aria-label="Следующий месяц">→</button>
+        </div>
+        <div class="calendar-weekdays">
+          <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+        </div>
+        <div id="calendar-grid" class="calendar-grid"></div>
+      </div>
+    </section>
+
+    <footer class="footer">Все данные хранятся только в этом браузере, на этом компьютере.</footer>
+  </div>
+
+  <!-- Add dessert modal -->
+  <div id="dessert-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Новый десерт</h2>
+        <button id="close-modal" class="btn-icon" aria-label="Закрыть">✕</button>
+      </div>
+
+      <form id="dessert-form">
+        <label class="field-label">Название десерта</label>
+        <input type="text" id="dessert-name" placeholder="Например: Шоколадный мусс" required>
+
+        <label class="field-label">Фотография готового десерта</label>
+        <div class="photo-upload">
+          <input type="file" id="dessert-photo" accept="image/*">
+          <img id="photo-preview" class="photo-preview hidden" alt="Предпросмотр фото">
+        </div>
+
+        <label class="field-label">Ингредиенты (укажите вес в граммах)</label>
+        <div id="ingredients-picker" class="ingredients-picker"></div>
+
+        <div class="calorie-preview">
+          Итого калорий: <span id="calorie-total">0</span> ккал
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancel-dessert" class="btn btn-secondary">Отмена</button>
+          <button type="submit" class="btn btn-primary">Сохранить десерт</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Assign dessert to a day -->
+  <div id="calendar-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="calendar-modal-title">Десерт на день</h2>
+        <button id="close-calendar-modal" class="btn-icon" aria-label="Закрыть">✕</button>
+      </div>
+
+      <div id="calendar-modal-body"></div>
+    </div>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
